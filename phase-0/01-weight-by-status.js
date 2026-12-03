@@ -16,27 +16,27 @@ function totalWeightByStatus(shipments) {
     }
     array[status] = shipments[i].weightKg;
   }
-  console.log("latestArray", array);
+  // console.log("latestArray", array);
   return array;
 }
 
 // Stuck, don't remember much about reduce function and what other functions would be needed within the reduce function to resolve this problem.
 function totalWeightByStatysReduce(shipments) {
-  const array = {};
-
   const testtt = shipments.reduce((acc, shipment) => {
+    console.log("acc", acc);
+    console.log("shipment", shipment);
     const status = shipment.status;
     if (acc[status]) {
       shipment.weightKg += acc[status];
     }
-    array[status] = shipment.weightKg;
+    acc[status] = shipment.weightKg;
     return {
-      ...array,
+      ...acc,
     };
   }, {});
   console.log("testtt", testtt);
   return testtt;
 }
 
-totalWeightByStatus(shipments);
+// totalWeightByStatus(shipments);
 totalWeightByStatysReduce(shipments);

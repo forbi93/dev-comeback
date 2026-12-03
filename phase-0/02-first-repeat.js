@@ -6,28 +6,39 @@ function firstRepeat(array = []) {
       if (values[j] === array[i]) {
         console.log(values[j]);
         hasRepeatedValues = true;
-        return;
+        return values[j];
       }
     }
     values.push(array[i]);
   }
   if (!hasRepeatedValues) {
-    console.log("null", null);
+    console.log(null);
+    return null;
   }
 }
 
-firstRepeat(["PE10", "PE22", "PE22", "PE10"]);
+firstRepeat(["PE10", "PE21", "PE22", "PE11"]);
 
 function firstRepeat2(array = []) {
   const fullArray = new Set();
-  for (value of array) {
+  for (const value of array) {
     if (fullArray.has(value)) {
-      return console.log(value);
-    } else if (array.length === fullArray.size && !fullArray.has(value)) {
-      return console.log(null);
+      console.log(value);
+      return value;
+    } else if (array.length - 1 === fullArray.size && !fullArray.has(value)) {
+      console.log(null);
+      return null;
     }
     fullArray.add(value);
   }
 }
 
-firstRepeat2(["PE10", "PE22", "PE22", "PE10"]);
+firstRepeat2(["PE10", "PE21", "PE22", "PE11"]);
+
+const big = Array.from({ length: 10000 }, (_, i) => "PE" + i); // 10,000 unique values
+console.time("nested");
+firstRepeat(big);
+console.timeEnd("nested");
+console.time("set");
+firstRepeat2(big);
+console.timeEnd("set");
