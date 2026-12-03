@@ -6,38 +6,36 @@ const shipments = [
 ];
 
 function totalWeightByStatus(shipments) {
-  let weightStatus = [];
-  let isDuplicated = false;
+  const array = {};
   for (var i = 0; i < shipments.length; i++) {
-    isDuplicated = false;
-    for (var j = 0; j < weightStatus.length; j++) {
-      if (shipments[i].status === weightStatus[j].status) {
-        weightStatus[j].weightKg += shipments[i].weightKg;
-        isDuplicated = true;
+    const status = shipments[i].status;
+    for (let key of Object.keys(array)) {
+      if (status === key) {
+        shipments[i].weightKg += array[key];
       }
     }
-    if (!isDuplicated) {
-      weightStatus.push({
-        status: shipments[i].status,
-        weightKg: shipments[i].weightKg,
-      });
-    }
+    array[status] = shipments[i].weightKg;
   }
-  //console.log("weightStatus", weightStatus);
-  return true;
+  console.log("latestArray", array);
+  return array;
 }
 
 // Stuck, don't remember much about reduce function and what other functions would be needed within the reduce function to resolve this problem.
 function totalWeightByStatysReduce(shipments) {
-  const weightStatus = shipments.reduce(function (acc, shipment) {
-    console.log(acc, "acc");
-    console.log(shipment, "shipment");
+  const array = {};
+
+  const testtt = shipments.reduce((acc, shipment) => {
+    const status = shipment.status;
+    if (acc[status]) {
+      shipment.weightKg += acc[status];
+    }
+    array[status] = shipment.weightKg;
     return {
-      status: shipment.status,
-      weightKg: shipment.weightKg,
+      ...array,
     };
-  });
-  console.log(weightStatus, "test");
+  }, {});
+  console.log("testtt", testtt);
+  return testtt;
 }
 
 totalWeightByStatus(shipments);
