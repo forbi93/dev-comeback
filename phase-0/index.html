@@ -6,7 +6,7 @@
     <title>Fetch User Data</title>
   </head>
   <body>
-    <input
+    <!-- <input
       type="text"
       placeholder="Search by name"
       oninput="
@@ -15,17 +15,67 @@
           { a: 'name', b: 'email' },
         )
       "
+    /> -->
+
+    <input
+      type="text"
+      placeholder="Search by name"
+      id="searchInput"
+      onchange="load(this.value)"
     />
 
-    <ul>
-      <li id="displayedData">Loading...</li>
-    </ul>
+    <ul id="displayedData"></ul>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        fetchUsersData({ col: "name", value: "" }, { a: "name", b: "email" });
+        load();
       });
-      function fetchUsersData(
+      // 1. get the input and the <ul>
+      const input = document.getElementById("searchInput");
+      const ul = document.getElementById("displayedData");
+      // 2. let users = [] — filled once
+      let users = [];
+      let isLoading = false;
+      // 3. function render(list) → "No results" if empty, otherwise draw the items
+      function load(value = "") {
+        isLoading = true;
+        fetch("https://jsonplaceholder.typicode.com/users", {})
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+            return response.json();
+          })
+          .then((data) => {
+            console.log(data, "datatatata");
+            data.map((element) => {
+              element["name"].toLowerCase().includes(value.toLowerCase())
+                ? users.push(element)
+                : null;
+            });
+          })
+          .then(() => {
+            console.log(users, "users");
+            if (users.length === 0) {
+              ul.innerHTML = "<li>No results</li>";
+            } else {
+              ul.innerHTML = "";
+              users.filter((user) => {
+                console.log(user, "user");
+                ul.innerHTML += `<li>Name: ${user.name}, Email: ${user.email}</li>`;
+              });
+            }
+          })
+          .catch((error) => {
+            console.error("Error: ", error);
+          })
+          .finally(() => {
+            users = [];
+            isLoading = false;
+          });
+        // 4. load: show "Loading…", fetch, check response.ok, save users, render(users); catch → error message
+        // 5. on input: filter users by name (case-insensitive) → render(filtered)
+      }
+
+      /* function fetchUsersData(
         filters = { col: "", value: "" },
         cols = { a: "", b: "" },
       ) {
@@ -41,7 +91,7 @@
             console.log(filteredData, "filteredData");
             document.getElementById("displayedData").innerHTML = filteredData;
           });
-      }
+      } */
     </script>
   </body>
 </html>
