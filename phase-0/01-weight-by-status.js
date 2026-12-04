@@ -8,7 +8,7 @@ const shipments = [
 function totalWeightByStatus(shipments) {
   const array = {};
   for (let i = 0; i < shipments.length; i++) {
-    let status = shipments[i].status;
+    const status = shipments[i].status;
     if (array[status]) {
       array[status] += shipments[i].weightKg;
     } else {

@@ -1,5 +1,5 @@
 function firstRepeat(array = []) {
-  let values = [];
+  const values = [];
   for (let i = 0; i < array.length; i++) {
     for (let j = 0; j < values.length; j++) {
       if (values[j] === array[i]) {

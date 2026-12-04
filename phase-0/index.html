@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch User Data</title>
+  </head>
+  <body>
+    <input
+      type="text"
+      placeholder="Search by name"
+      oninput="
+        fetchUsersData(
+          { col: 'name', value: this.value },
+          { a: 'name', b: 'email' },
+        )
+      "
+    />
+
+    <ul>
+      <li id="displayedData">Loading...</li>
+    </ul>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        fetchUsersData({ col: "name", value: "" }, { a: "name", b: "email" });
+      });
+      function fetchUsersData(
+        filters = { col: "", value: "" },
+        cols = { a: "", b: "" },
+      ) {
+        fetch("https://jsonplaceholder.typicode.com/users", {})
+          .then((data) => data.json())
+          .then((subData) => {
+            console.log(subData, "subData");
+            const filteredData = subData.map((item) =>
+              item[filters.col].includes(filters.value)
+                ? `<li>Name: ${item[cols.a]}, Email: ${item[cols.b]}</li>`
+                : "",
+            );
+            console.log(filteredData, "filteredData");
+            document.getElementById("displayedData").innerHTML = filteredData;
+          });
+      }
+    </script>
+  </body>
+</html>
