@@ -11,6 +11,6 @@ Please find the best approaches for every activity and concern of mine. Even do 
 
 ## 2026-12-03, Starting at 5:38 P.M.
 
-- Learned:
-- Stuck on:
-- Time spent:
+- Learned: About creating an html file , how to create an input and link it to a function, how to read or get an html element to display data inside it afterwards, how to initiallize data (run a function) while page is rendering for the first time, about how to use fetch, then, map, filter, catch and finally
+- Stuck on: map function and logic to display the data into html. I also used AI to check how to implement some stuff
+- Time spent: 12 hours
