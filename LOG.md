@@ -14,3 +14,9 @@ Please find the best approaches for every activity and concern of mine. Even do 
 - Learned: About creating an html file , how to create an input and link it to a function, how to read or get an html element to display data inside it afterwards, how to initiallize data (run a function) while page is rendering for the first time, about how to use fetch, then, map, filter, catch and finally
 - Stuck on: map function and logic to display the data into html. I also used AI to check how to implement some stuff
 - Time spent: 12 hours
+
+## 2026-12-04, Starting at 4:00 P.M.
+
+- Learned: About how to use an event listener to an input to give it some logic directly
+- Stuck on: I still don't know why shouldn't I use map
+- Time spent: 3 hours
