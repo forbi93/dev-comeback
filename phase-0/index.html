@@ -27,7 +27,7 @@
           users = await response.json();
           render(users);
         } catch (error) {
-          console.error("An error has been occurred: ", error);
+          console.error("An error has occurred: ", error);
           ul.innerHTML = `<li>Error loading data.</li>`;
         }
       });
@@ -47,9 +47,10 @@
           ul.innerHTML = `<li>No results have been found.</li>`;
           return;
         }
-        list.map((item) => {
-          ul.innerHTML += `<li>Name: ${item.name}, Email: ${item.email}</li>`;
-        });
+        const listItems = list
+          .map((item) => `<li>Name: ${item.name}, Email: ${item.email}</li>`)
+          .join("");
+        ul.innerHTML = listItems;
       }
     </script>
   </body>
