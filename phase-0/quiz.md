@@ -47,3 +47,76 @@ output: A, D, C, B
 async function f() { return 5; }
 console.log(f());
 output: 5
+
+QUIZ Redo:
+// 1. types
+console.log(typeof {}, typeof null, typeof function () {});
+
+OUTPUT: true, false, true
+
+// 2. coercion
+console.log('10' + 5, '10' - 5, '10' \* '2');
+
+OUTPUT: 105, 5, 20
+
+// 3. == vs ===
+console.log('' == 0, '1' === 1, undefined == null);
+
+OUTPUT: true, true, true;
+
+// 4. falsy: which of these are falsy?
+// 'false', 0, -1, '', [], null, undefined, NaN, ' '
+
+OUTPUT: 0, '', null, undefined, NaN
+
+// 5. forEach vs map
+const a = [1, 2, 3].map(n => n + 1);
+const b = [1, 2, 3].forEach(n => n + 1);
+console.log(a, b);
+
+OUTPUT: [2, 3, 4], undefined;
+
+// 6. arrow return
+const double1 = n => n _ 2;
+const double2 = n => { n _ 2 };
+const double3 = n => { return n \* 2 };
+console.log(double1(4), double2(4), double3(4));
+
+OUTPUT: 8, undefined, 8
+
+// 7. const
+const list = [1, 2];
+list.push(3);
+console.log(list);
+list = [9]; // what happens here?
+
+the console is printed as [1, 2, 3], since list = [9] happens after the console log it doesn't affect the displayed value in the console, even though it is already [9] for next console logs
+
+// 8. shallow copy
+const original = { name: 'Ana', tags: ['a'] };
+const copy = { ...original };
+copy.name = 'Luis';
+copy.tags.push('b');
+console.log(original.name, original.tags);
+
+OUTPUT: (Ana, ['a']);
+
+// 9. var vs let
+for (var x = 0; x < 2; x++) setTimeout(() => console.log('var', x), 0);
+for (let y = 0; y < 2; y++) setTimeout(() => console.log('let', y), 0);
+
+OUTPUT:
+('var', 0)
+('var', 1)
+('let', 0)
+('let', 1)
+
+// 10. async return
+async function getUser() { return 'Jair'; }
+const result = getUser();
+console.log(result);
+// bonus: how would you get the string 'Jair' out of result?
+
+OUTPUT: Jair
+
+Regarding the bonus, I didn't understand this, but if I wanna get the 'Jair' string I just equal result = getUser() and then result already got that value

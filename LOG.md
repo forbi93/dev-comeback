@@ -17,6 +17,6 @@ Please find the best approaches for every activity and concern of mine. Even do 
 
 ## 2026-12-04, Starting at 4:00 P.M.
 
-- Learned: About how to use an event listener to an input to give it some logic directly
+- Learned: About how to use an event listener to an input to give it some logic directly, that map returns an array that should be used.
 - Stuck on: I still don't know why shouldn't I use map
 - Time spent: 3 hours
