@@ -9,7 +9,7 @@ function getCount(str) {
   const splittedWord = str.trim().split("");
   let count = 0;
   for (const letter of splittedWord) {
-    vowels[letter] ? count++ : null;
+    if (vowels[letter]) count++;
   }
   return count;
 }

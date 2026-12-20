@@ -167,13 +167,13 @@ const morseToText = {
 } */
 
 function morseCodeDecoder(morseCode) {
-  let morseCodeToText = morseCode
+  const morseCodeToText = morseCode
     .trim()
     .split("   ")
-    .map((v) =>
-      v
+    .map((words) =>
+      words
         .split(" ")
-        .map((v) => morseToText[v])
+        .map((code) => morseToText[code])
         .join(""),
     )
     .join(" ");
