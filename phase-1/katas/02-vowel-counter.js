@@ -8,8 +8,8 @@ function getCount(str) {
   const vowels = { a: "a", e: "e", i: "i", o: "o", u: "u" };
   const splittedWord = str.trim().split("");
   let count = 0;
-  for (let pos of splittedWord) {
-    vowels[pos] ? count++ : null;
+  for (const letter of splittedWord) {
+    vowels[letter] ? count++ : null;
   }
   return count;
 }

@@ -170,11 +170,13 @@ function morseCodeDecoder(morseCode) {
   let morseCodeToText = morseCode
     .trim()
     .split("   ")
-    .map((value) => value.split(" "))
-    .map((value) => value.map((value) => morseToText[value]))
-    .map((value) => value.join(""))
+    .map((v) =>
+      v
+        .split(" ")
+        .map((v) => morseToText[v])
+        .join(""),
+    )
     .join(" ");
-  console.log(morseCodeToText, "morse");
   return morseCodeToText;
 }
 
