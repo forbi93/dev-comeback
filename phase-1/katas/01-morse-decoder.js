@@ -1,5 +1,5 @@
 // The kata describes exactly how the message is built. Fill in the blanks:
-// A message is a list of words separated by blank spaces. Each word is a list of letters separated by no space.
+// A message is a list of words separated by three spaces. Each word is a list of letters separated by one space.
 // Quick string method cuts a string wherever a separator appears? I think split() method
 
 const textToMorse = {
