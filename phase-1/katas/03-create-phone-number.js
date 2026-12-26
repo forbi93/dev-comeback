@@ -8,21 +8,7 @@ Don't forget the space after the closing parentheses!
  */
 
 function createPhoneNumber(numbers) {
-  let phoneNumber = [];
-  for (let i = 0; i < numbers.length; i++) {
-    switch (i) {
-      case 0:
-        phoneNumber.push("(");
-        break;
-      case 3:
-        phoneNumber.push(")");
-        phoneNumber.push(" ");
-        break;
-      case 6:
-        phoneNumber.push("-");
-        break;
-    }
-    phoneNumber.push(numbers[i]);
-  }
-  return phoneNumber.join("");
+  return `(${numbers.slice(0, 3).join("")}) ${numbers.slice(3, 6).join("")}-${numbers.slice(6, 9).join("")}`;
 }
+
+createPhoneNumber([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]);

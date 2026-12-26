@@ -39,11 +39,14 @@ const alphabet = {
   z: 26,
 };
 function alphabetPosition(text) {
-  let replacedLetters = [];
+  const replacedLetters = [];
   for (let i = 0; i < text.length; i++) {
-    if (alphabet[text[i].toLowerCase()]) {
-      replacedLetters.push(alphabet[text[i].toLowerCase()]);
+    const letterPos = text[i].toLowerCase().charCodeAt(0);
+    if (letterPos >= 97 && letterPos <= 122) {
+      replacedLetters.push(letterPos - 96);
     }
   }
   return replacedLetters.join(" ");
 }
+
+console.log(alphabetPosition("The sunset sets at twelve o' clock."));
