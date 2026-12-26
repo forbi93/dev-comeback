@@ -20,3 +20,15 @@ Please find the best approaches for every activity and concern of mine. Even do 
 - Learned: About how to use an event listener to an input to give it some logic directly, that map returns an array that should be used.
 - Stuck on: I still don't know why shouldn't I use map
 - Time spent: 3 hours
+
+## 2026-12-20, 2:05 A.M.
+
+- Learned: About how to use split,map,join methods instead of nested if+for loops, some basic concepts about var, let, const, ==, ===, typeof, etc. Could you explain to me a detailed version about the async methods tho?
+- Stuck on: I don't have energies to keep going
+- Time spent: 3 days
+
+## 2026-12-25, 4:00 pm
+
+- Learned: about consts variables for more readable code within functions. Solved 3 kata
+- Stuck on: I don't have energies to keep going
+- Time spent: 3 hours
